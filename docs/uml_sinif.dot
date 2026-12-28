@@ -1,0 +1,76 @@
+digraph UML {
+  graph [rankdir=TB, nodesep=0.35, ranksep=0.7, bgcolor=white, fontname="DejaVu Sans", newrank=true, pad=0.2];
+  node [shape=plaintext, fontname="DejaVu Sans", fontsize=10];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#404040"];
+
+  subgraph cluster_arayuz { label=<<B>arackiralama.arayuz</B>>; style="rounded,filled"; fillcolor="#F3F7FB"; color="#9DB7D5";
+    GirisEkrani [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+      <TR><TD BGCOLOR="#DDEBF7"><B>GirisEkrani</B><BR/><FONT POINT-SIZE="8">extends JFrame</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">- epostaAlani : JTextField<BR ALIGN="LEFT"/>- sifreAlani : JPasswordField<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD ALIGN="LEFT">- girisYap() : void<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    KayitEkrani [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+      <TR><TD BGCOLOR="#DDEBF7"><B>KayitEkrani</B><BR/><FONT POINT-SIZE="8">extends JDialog</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">- kaydet() : void<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    YoneticiEkrani [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+      <TR><TD BGCOLOR="#DDEBF7"><B>YoneticiEkrani</B><BR/><FONT POINT-SIZE="8">extends JFrame</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">+ YoneticiEkrani(k : Kullanici)<BR ALIGN="LEFT"/>  rolüne göre sekme/yetki<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    MusteriEkrani [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+      <TR><TD BGCOLOR="#DDEBF7"><B>MusteriEkrani</B><BR/><FONT POINT-SIZE="8">extends JFrame</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">- musteri : Kullanici<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD ALIGN="LEFT">- kirala() : void<BR ALIGN="LEFT"/>- teslimEt() : void<BR ALIGN="LEFT"/>- iptalEt() : void<BR ALIGN="LEFT"/>- araclariYenile() : void<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    TemelCrudPaneli [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+      <TR><TD BGCOLOR="#FFF2CC"><I><B>TemelCrudPaneli</B></I><BR/><FONT POINT-SIZE="8">«abstract» extends JPanel</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"># tablo : JTable<BR ALIGN="LEFT"/># tabloModeli : DefaultTableModel<BR ALIGN="LEFT"/># aramaAlani : JTextField<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD ALIGN="LEFT">+ yenile() : void  «abstract»<BR ALIGN="LEFT"/># ekle() / guncelle() / sil()  «abstract»<BR ALIGN="LEFT"/># formuDoldur(satir : int)  «abstract»<BR ALIGN="LEFT"/># aramaMetni() : String<BR ALIGN="LEFT"/>+ yetkileriAyarla(e, g, s : boolean)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+    paneller [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+      <TR><TD BGCOLOR="#DDEBF7"><B>SubePaneli</B></TD></TR><TR><TD BGCOLOR="#DDEBF7"><B>AracPaneli</B></TD></TR><TR><TD BGCOLOR="#DDEBF7"><B>KullaniciPaneli</B></TD></TR>
+      <TR><TD BGCOLOR="#DDEBF7"><B>KiralamaPaneli</B><BR/><FONT POINT-SIZE="8">+ teslimAl(), iptalEt()</FONT></TD></TR><TR><TD BGCOLOR="#DDEBF7"><B>BakimPaneli</B><BR/><FONT POINT-SIZE="8">+ bakimiTamamla()</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="8">yenile(), ekle(), guncelle(), sil(),<BR ALIGN="LEFT"/>formuDoldur(), formuTemizle()<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+  }
+
+  subgraph cluster_dao { label=<<B>arackiralama.dao</B>>; style="rounded,filled"; fillcolor="#F6FBF3"; color="#A9D18E";
+    daolar [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+      <TR><TD BGCOLOR="#E2F0D9"><B>SubeDAO</B></TD><TD ALIGN="LEFT">+ ara(String) / ekle(Sube) / guncelle(Sube) / sil(int)<BR ALIGN="LEFT"/>+ dolulukDurumlariniGetir()<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD BGCOLOR="#E2F0D9"><B>AracDAO</B></TD><TD ALIGN="LEFT">+ ara(String) / ekle / guncelle / sil<BR ALIGN="LEFT"/>+ musaitAraclariAra(String)<BR ALIGN="LEFT"/>+ guncelGunlukUcret(aracId) : BigDecimal<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD BGCOLOR="#E2F0D9"><B>KullaniciDAO</B></TD><TD ALIGN="LEFT">+ girisYap(eposta, sifre) : Kullanici<BR ALIGN="LEFT"/>+ ara(String) / ekle(k, sifre) / guncelle(k, sifre) / sil(int)<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD BGCOLOR="#E2F0D9"><B>KiralamaDAO</B></TD><TD ALIGN="LEFT">+ ara(String)<BR ALIGN="LEFT"/>+ kiralamaOlustur(...) : KiralamaSonucu  «CALL sp»<BR ALIGN="LEFT"/>+ kiralamaTamamla(id, km) / kiralamaIptal(id)<BR ALIGN="LEFT"/>+ tarihleriGuncelle(...) / sil(int)<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD BGCOLOR="#E2F0D9"><B>BakimKaydiDAO</B></TD><TD ALIGN="LEFT">+ ara(String) / ekle(aracId, aciklama) / sil(int)<BR ALIGN="LEFT"/>+ aciklamaGuncelle(...) / bakimTamamla(id, maliyet)<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD BGCOLOR="#E2F0D9"><B>SifreYardimcisi</B></TD><TD ALIGN="LEFT">+ ozetle(sifre) : String  «SHA-256»<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD BGCOLOR="#E2F0D9"><B>AramaYardimcisi</B></TD><TD ALIGN="LEFT">~ kosul(sutunlar...) : String<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  }
+
+  subgraph cluster_vt { label=<<B>arackiralama.veritabani</B>>; style="rounded,filled"; fillcolor="#FBF5F3"; color="#F4B183";
+    VeritabaniBaglantisi [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+      <TR><TD BGCOLOR="#FCE4D6"><B>VeritabaniBaglantisi</B></TD></TR>
+      <TR><TD ALIGN="LEFT">- url, kullaniciAdi, sifre : String<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD ALIGN="LEFT">+ baglantiAl() : Connection<BR ALIGN="LEFT"/>+ hataMesaji(e) : String<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  }
+
+  subgraph cluster_model { label=<<B>arackiralama.model  «record»</B>>; style="rounded,filled"; fillcolor="#F7F3FB"; color="#B4A7D6";
+    modeller [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+      <TR><TD BGCOLOR="#E4DFEC"><B>Sube</B></TD><TD ALIGN="LEFT">subeId : int, subeAdi, sehir, adres, telefon : String<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD BGCOLOR="#E4DFEC"><B>Arac</B></TD><TD ALIGN="LEFT">aracId, subeId, modelYili, kilometre, sonBakimKm : int<BR ALIGN="LEFT"/>plaka, marka, model, yakitTuru, vitesTuru, durum : String<BR ALIGN="LEFT"/>gunlukUcret : BigDecimal<BR ALIGN="LEFT"/>+ bakimdanBuyanaKm() : int<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD BGCOLOR="#E4DFEC"><B>Kullanici</B></TD><TD ALIGN="LEFT">kullaniciId : int, ad, soyad, eposta, telefon, ehliyetNo : String<BR ALIGN="LEFT"/>rol : Rol<BR ALIGN="LEFT"/>+ yoneticiMi() / personelMi() : boolean<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD BGCOLOR="#E4DFEC"><B>«enum» Rol</B></TD><TD ALIGN="LEFT">YONETICI, PERSONEL, MUSTERI<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD BGCOLOR="#E4DFEC"><B>Kiralama</B></TD><TD ALIGN="LEFT">kiralamaId, kullaniciId, aracId, gunSayisi : int<BR ALIGN="LEFT"/>baslangicTarihi, bitisTarihi, teslimTarihi : LocalDate<BR ALIGN="LEFT"/>talepCarpani, uygulananGunlukUcret, toplamUcret : BigDecimal<BR ALIGN="LEFT"/>durum : String<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD BGCOLOR="#E4DFEC"><B>BakimKaydi</B></TD><TD ALIGN="LEFT">bakimId, aracId, kayitKm : int, aciklama, durum : String<BR ALIGN="LEFT"/>maliyet : BigDecimal<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD BGCOLOR="#E4DFEC"><B>KiralamaSonucu</B></TD><TD ALIGN="LEFT">kiralamaId : int, talepCarpani, gunlukUcret : BigDecimal<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD BGCOLOR="#E4DFEC"><B>SubeDoluluk</B></TD><TD ALIGN="LEFT">toplamArac, kiradakiArac : int, dolulukOrani, talepCarpani<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+  }
+
+  Main [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white"><TR><TD BGCOLOR="#D9D9D9"><B>Main</B></TD></TR><TR><TD ALIGN="LEFT">+ main(args) : void «static»<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+
+  // ilişkiler
+  Main -> GirisEkrani [style=dashed, arrowhead=vee, label="«oluşturur»"];
+  GirisEkrani -> KayitEkrani [style=dashed, arrowhead=vee];
+  GirisEkrani -> YoneticiEkrani [style=dashed, arrowhead=vee, label=" YONETICI / PERSONEL"];
+  GirisEkrani -> MusteriEkrani [style=dashed, arrowhead=vee, label=" MUSTERI"];
+  YoneticiEkrani -> paneller [dir=back, arrowtail=diamond, label=" 1..6 sekme"];
+  paneller -> TemelCrudPaneli [arrowhead=onormal, label=" kalıtım"];
+  paneller -> daolar [style=dashed, arrowhead=vee, label=" «kullanır»"];
+  MusteriEkrani -> daolar [style=dashed, arrowhead=vee];
+  GirisEkrani -> daolar [style=dashed, arrowhead=vee];
+  daolar -> VeritabaniBaglantisi [style=dashed, arrowhead=vee, label=" JDBC"];
+  daolar -> modeller [style=dashed, arrowhead=vee, label=" «oluşturur»"];
+
+}

@@ -1,0 +1,66 @@
+digraph ER {
+  graph [rankdir=LR, splines=spline, nodesep=0.6, ranksep=1.0, bgcolor=white, fontname="DejaVu Sans"];
+  node [shape=plaintext, fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#1F4E79", arrowhead=crow, arrowtail=tee, dir=both];
+
+  subeler [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BGCOLOR="#1F4E79"><FONT COLOR="white"><B>subeler</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><U>sube_id</U> : SERIAL (PK)</TD></TR>
+    <TR><TD ALIGN="LEFT">sube_adi : VARCHAR(100) UQ</TD></TR>
+    <TR><TD ALIGN="LEFT">sehir : VARCHAR(50)</TD></TR>
+    <TR><TD ALIGN="LEFT">adres : VARCHAR(255)</TD></TR>
+    <TR><TD ALIGN="LEFT">telefon : VARCHAR(20)</TD></TR></TABLE>>];
+
+  araclar [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BGCOLOR="#1F4E79"><FONT COLOR="white"><B>araclar</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><U>arac_id</U> : SERIAL (PK)</TD></TR>
+    <TR><TD ALIGN="LEFT"><I>sube_id</I> : INT (FK)</TD></TR>
+    <TR><TD ALIGN="LEFT">plaka : VARCHAR(15) UQ</TD></TR>
+    <TR><TD ALIGN="LEFT">marka, model : VARCHAR(50)</TD></TR>
+    <TR><TD ALIGN="LEFT">model_yili : SMALLINT</TD></TR>
+    <TR><TD ALIGN="LEFT">yakit_turu, vites_turu</TD></TR>
+    <TR><TD ALIGN="LEFT">gunluk_ucret : NUMERIC(10,2)</TD></TR>
+    <TR><TD ALIGN="LEFT">kilometre : INT</TD></TR>
+    <TR><TD ALIGN="LEFT">son_bakim_km : INT</TD></TR>
+    <TR><TD ALIGN="LEFT">durum : MUSAIT | KIRADA | BAKIM_GEREKLI</TD></TR></TABLE>>];
+
+  kullanicilar [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BGCOLOR="#1F4E79"><FONT COLOR="white"><B>kullanicilar</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><U>kullanici_id</U> : SERIAL (PK)</TD></TR>
+    <TR><TD ALIGN="LEFT">ad, soyad : VARCHAR(50)</TD></TR>
+    <TR><TD ALIGN="LEFT">eposta : VARCHAR(100) UQ</TD></TR>
+    <TR><TD ALIGN="LEFT">sifre_ozeti : CHAR(64)</TD></TR>
+    <TR><TD ALIGN="LEFT">telefon : VARCHAR(20)</TD></TR>
+    <TR><TD ALIGN="LEFT">ehliyet_no : VARCHAR(30) UQ</TD></TR>
+    <TR><TD ALIGN="LEFT">rol : YONETICI | PERSONEL | MUSTERI</TD></TR>
+    <TR><TD ALIGN="LEFT">kayit_tarihi : TIMESTAMP</TD></TR></TABLE>>];
+
+  kiralamalar [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BGCOLOR="#1F4E79"><FONT COLOR="white"><B>kiralamalar</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><U>kiralama_id</U> : SERIAL (PK)</TD></TR>
+    <TR><TD ALIGN="LEFT"><I>kullanici_id</I> : INT (FK)</TD></TR>
+    <TR><TD ALIGN="LEFT"><I>arac_id</I> : INT (FK)</TD></TR>
+    <TR><TD ALIGN="LEFT">baslangic_tarihi, bitis_tarihi : DATE</TD></TR>
+    <TR><TD ALIGN="LEFT">teslim_tarihi : DATE</TD></TR>
+    <TR><TD ALIGN="LEFT">baslangic_km, bitis_km : INT</TD></TR>
+    <TR><TD ALIGN="LEFT">talep_carpani : NUMERIC(4,2)</TD></TR>
+    <TR><TD ALIGN="LEFT">uygulanan_gunluk_ucret : NUMERIC</TD></TR>
+    <TR><TD ALIGN="LEFT">durum : AKTIF | TAMAMLANDI | IPTAL</TD></TR>
+    <TR><TD ALIGN="LEFT">olusturma_tarihi : TIMESTAMP</TD></TR></TABLE>>];
+
+  bakim_kayitlari [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD BGCOLOR="#1F4E79"><FONT COLOR="white"><B>bakim_kayitlari</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><U>bakim_id</U> : SERIAL (PK)</TD></TR>
+    <TR><TD ALIGN="LEFT"><I>arac_id</I> : INT (FK)</TD></TR>
+    <TR><TD ALIGN="LEFT">kayit_tarihi : TIMESTAMP</TD></TR>
+    <TR><TD ALIGN="LEFT">kayit_km : INT</TD></TR>
+    <TR><TD ALIGN="LEFT">aciklama : VARCHAR(255)</TD></TR>
+    <TR><TD ALIGN="LEFT">durum : BEKLIYOR | TAMAMLANDI</TD></TR>
+    <TR><TD ALIGN="LEFT">tamamlanma_tarihi : TIMESTAMP</TD></TR>
+    <TR><TD ALIGN="LEFT">maliyet : NUMERIC(10,2)</TD></TR></TABLE>>];
+
+  subeler -> araclar [label="  1 : N  "];
+  araclar -> kiralamalar [label="  1 : N  "];
+  kullanicilar -> kiralamalar [label="  1 : N  "];
+  araclar -> bakim_kayitlari [label="  1 : N  "];
+}

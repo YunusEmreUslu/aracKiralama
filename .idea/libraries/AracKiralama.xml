@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="AracKiralama">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/AracKiralama.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
